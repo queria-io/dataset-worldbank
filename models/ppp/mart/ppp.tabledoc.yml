@@ -19,11 +19,9 @@ columns:
   - name: ppp_gdp
     title: PPP 換算係数（GDP）
     description: PA.NUS.PPP。1 国際ドルを買える自国通貨の額（GDP の価格水準）
-    unit: 自国通貨/国際ドル
   - name: ppp_private_consumption
     title: PPP 換算係数（家計最終消費）
     description: PA.NUS.PRVT.PP。1 国際ドルを買える自国通貨の額（家計と非営利団体の最終消費支出の価格水準）
-    unit: 自国通貨/国際ドル
   - name: source_url
     title: 出典 URL
     description: 世界銀行 Data の、この国の PPP 換算係数のページ
