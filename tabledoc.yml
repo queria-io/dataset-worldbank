@@ -1,0 +1,44 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: worldbank
+title: 世界銀行 購買力平価
+description: |-
+  世界銀行の World Development Indicators にある購買力平価（PPP）の換算係数を、国×年の表にしたデータセットです。GDP 全体（PA.NUS.PPP）と家計最終消費支出（PA.NUS.PRVT.PP）の 2 つを収録しています。値は 1 国際ドルを買える自国通貨の額です。
+topics:
+  - 世界銀行
+  - 購買力平価
+  - PPP
+  - 換算係数
+  - 物価水準
+  - 国際比較
+  - World Development Indicators
+language: ja
+
+licenses:
+  - id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International
+    url: https://creativecommons.org/licenses/by/4.0/
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: wdi
+    title: World Bank, World Development Indicators
+    url: https://datatopics.worldbank.org/world-development-indicators/
+  - id: api
+    title: World Bank Indicators API
+    url: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation
+  - id: terms
+    title: World Bank Data Terms of Use
+    url: https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
+
+contributors:
+  - id: worldbank
+    title: World Bank
+    url: https://www.worldbank.org/
+    roles: [rightsHolder]
+
+update_frequency: monthly
+schemas:
+  - name: ppp
+    title: 購買力平価

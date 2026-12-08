@@ -1,0 +1,27 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 国・地域の一覧
+description: |-
+  世界銀行の国・地域の一覧です。1 行が 1 国・地域です。国ではなく地域や所得区分の集計（世界、高所得国など）も含み、is_aggregate が true の行がそれです。
+primary_key: [country_code]
+sources: [api]
+columns:
+  - name: country_code
+    title: 国コード
+    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）
+  - name: iso2_code
+    title: 国コード（2 文字）
+  - name: name
+    title: 名称（英語）
+  - name: region
+    title: 地域
+    description: 世界銀行の地域区分。集計の行は Aggregates
+    dimension: categorical
+  - name: income_level
+    title: 所得区分
+    description: 世界銀行の所得区分。集計の行は Aggregates
+    dimension: categorical
+  - name: is_aggregate
+    title: 集計か
+    description: 国・地域ではなく集計の行なら true
+  - name: capital_city
+    title: 首都

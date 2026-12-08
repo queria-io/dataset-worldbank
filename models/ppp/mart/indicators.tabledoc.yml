@@ -1,0 +1,19 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 指標の定義
+description: |-
+  収録している指標の定義です。1 行が 1 指標です。
+primary_key: [indicator_id]
+sources: [wdi]
+columns:
+  - name: indicator_id
+    title: 指標 ID
+    description: 世界銀行の指標コード
+  - name: name
+    title: 名称（英語）
+  - name: description
+    title: 説明（英語）
+    description: 世界銀行が付けた指標の説明
+  - name: source_name
+    title: 出典名
+  - name: source_url
+    title: 出典 URL

@@ -1,0 +1,29 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 購買力平価の換算係数
+description: |-
+  国×年の購買力平価（PPP）の換算係数です。1 行が 1 国（または集計）の 1 年です。値は 1 国際ドルを買える自国通貨の額で、自国の金額を国際ドルにするときは係数で割ります。国名や地域は country_code で countries と結合して読みます。
+
+  - 2 つの係数は対象が違います。ppp_gdp は GDP 全体の価格水準、ppp_private_consumption は家計の消費の価格水準です。家計が買うものの国際比較には ppp_private_consumption を使います
+  - 年は 1990 年から。どちらかの値が無い年は、その列が空です
+  - 値は世界銀行が公表した値をそのまま収録しています。過去の年も、国際比較プログラムの改定で後から変わることがあります
+primary_key: [country_code, year]
+sources: [wdi]
+columns:
+  - name: country_code
+    title: 国コード
+    description: countries の country_code と同じ
+    dimension: categorical
+  - name: year
+    title: 年
+    description: 暦年
+  - name: ppp_gdp
+    title: PPP 換算係数（GDP）
+    description: PA.NUS.PPP。1 国際ドルを買える自国通貨の額（GDP の価格水準）
+    unit: 自国通貨/国際ドル
+  - name: ppp_private_consumption
+    title: PPP 換算係数（家計最終消費）
+    description: PA.NUS.PRVT.PP。1 国際ドルを買える自国通貨の額（家計と非営利団体の最終消費支出の価格水準）
+    unit: 自国通貨/国際ドル
+  - name: source_url
+    title: 出典 URL
+    description: 世界銀行 Data の、この国の PPP 換算係数のページ
