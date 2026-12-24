@@ -7,6 +7,10 @@ model-paths: ["models"]
 test-paths: ["tests"]
 macro-paths: ["macros", "shared/macros"]
 
+vars:
+  # 公開するテーブル名からスキーマ名の重なりを外す (wdi_observations → wdi.observations)
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
@@ -16,6 +20,11 @@ models:
     +database: worldbank
     +materialized: table
     ppp:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    wdi:
       raw:
         +materialized: ephemeral
       stg:

@@ -1,6 +1,6 @@
-"""World Bank 購買力平価のデータパイプライン。
+"""World Bank のデータパイプライン。
 
-1. worldbank: API から国・指標・値を取得して data/ に書く
+1. worldbank: 購買力平価と World Development Indicators を取得して data/ に書く
 2. dbt: dbt ビルド
 """
 
