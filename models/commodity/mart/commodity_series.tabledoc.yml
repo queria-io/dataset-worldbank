@@ -1,0 +1,22 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 商品価格の系列
+description: |-
+  commodity.observations に収録している系列の一覧です。1 行が 1 系列です。原油・石炭・天然ガス、農産物、肥料、金属などの価格 71 系列と、分野ごとの価格指数 16 系列があります。
+primary_key: [series_id]
+sources: [commodity]
+columns:
+  - name: series_id
+    title: 系列 ID
+    description: 世界銀行の系列名から Queria が付けた ID。価格指数は index_ で始まる
+  - name: name
+    title: 名称（英語）
+    description: 世界銀行が付けた系列名
+    dimension: categorical
+  - name: series_type
+    title: 系列の種類
+    description: price は価格、index は世界銀行がまとめた価格指数
+    dimension: categorical
+  - name: unit
+    title: 単位（英語）
+    description: $/bbl は 1 バレルあたり、$/mt は 1 トンあたり、$/dmtu は乾量トンの鉄分 1% あたりの米ドル。2010=100 は 2010 年の平均を 100 とする指数
+    dimension: categorical

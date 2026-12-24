@@ -2,19 +2,28 @@
 
 - 購買力平価: World Bank API (v2) から国の一覧・指標の定義・値
 - World Development Indicators: 全指標の CSV をまとめた公式の zip
+- 商品価格（Pink Sheet）: 月ごとの価格と価格指数の Excel
 """
 
+import csv
+import io
 import json
+import re
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from shared.fetch import download
+from openpyxl import load_workbook
+
+from shared.fetch import download, fetch as fetch_url
 
 API = "https://api.worldbank.org/v2"
 INDICATORS = ["PA.NUS.PPP", "PA.NUS.PRVT.PP"]
 WDI_ZIP = "https://databank.worldbank.org/data/download/WDI_CSV.zip"
 WDI_FILES = ["WDICSV.csv", "WDISeries.csv"]
+COMMODITY_PAGE = "https://www.worldbank.org/en/research/commodity-markets"
+COMMODITY_SHEETS = {"Monthly Prices": "prices", "Monthly Indices": "indices"}
+HEADERS = {"User-Agent": "dataset-worldbank"}
 
 
 def get(path: str) -> list:
@@ -38,9 +47,27 @@ def fetch_wdi(out: Path) -> None:
             z.extract(name, out)
 
 
+def fetch_commodity(out: Path) -> None:
+    """Excel のシートを、行番号を付けた CSV にする。Excel の URL は版ごとに変わるので、毎回ページから探す。"""
+    out.mkdir(parents=True, exist_ok=True)
+    page = fetch_url(COMMODITY_PAGE, headers=HEADERS).decode()
+    urls = set(re.findall(r'https://[^"]+/CMO-Historical-Data-Monthly\.xlsx', page))
+    if len(urls) != 1:
+        raise RuntimeError(f"商品価格の Excel の URL が 1 つに決まらない: {urls}")
+    book = load_workbook(io.BytesIO(fetch_url(urls.pop(), headers=HEADERS)), read_only=True, data_only=True)
+    for sheet, name in COMMODITY_SHEETS.items():
+        rows = [list(r) for r in book[sheet].iter_rows(values_only=True)]
+        width = max(len(r) for r in rows)
+        with (out / f"{name}.csv").open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["row_number", *(f"c{i}" for i in range(width))])
+            writer.writerows([n, *r, *[None] * (width - len(r))] for n, r in enumerate(rows, 1))
+
+
 def fetch(out: Path) -> None:
     write("countries", get("country/all"), out)
     for ind in INDICATORS:
         write(f"indicator_{ind}", get(f"indicator/{ind}"), out)
         write(f"values_{ind}", get(f"country/all/indicator/{ind}"), out)
     fetch_wdi(out / "wdi")
+    fetch_commodity(out / "commodity")
