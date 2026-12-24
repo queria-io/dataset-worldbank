@@ -1,8 +1,8 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: worldbank
-title: 世界銀行 購買力平価
+title: 世界銀行 世界開発指標
 description: |-
-  世界銀行の World Development Indicators にある購買力平価（PPP）の換算係数を、国×年の表にしたデータセットです。GDP 全体（PA.NUS.PPP）と家計最終消費支出（PA.NUS.PRVT.PP）の 2 つを収録しています。値は 1 国際ドルを買える自国通貨の額です。
+  世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。人口、GDP、物価、貿易、労働、貧困、保健、教育、環境など約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、使いやすいよう 2 つの係数を横に並べた表も用意しています。
 topics:
   - 世界銀行
   - 購買力平価
@@ -11,6 +11,15 @@ topics:
   - 物価水準
   - 国際比較
   - World Development Indicators
+  - 世界開発指標
+  - WDI
+  - 人口
+  - GDP
+  - 貿易
+  - 貧困
+  - 保健
+  - 教育
+  - 環境
 language: ja
 
 licenses:
@@ -40,5 +49,7 @@ contributors:
 
 update_frequency: monthly
 schemas:
+  - name: wdi
+    title: 世界開発指標
   - name: ppp
     title: 購買力平価

@@ -1,9 +1,11 @@
-# 世界銀行 購買力平価
+# 世界銀行 世界開発指標
 
-世界銀行の World Development Indicators にある購買力平価（PPP）の換算係数を、国×年の表にしたデータセットです。
+世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、2 つの係数を横に並べた表もあります。
 
 | テーブル | 内容 |
 | --- | --- |
+| `wdi.observations` | 国×指標×年の値。1960 年から |
+| `wdi.indicators` | 指標の定義。分野・単位・説明・出典 |
 | `ppp.ppp` | 国×年の換算係数。GDP 全体（`PA.NUS.PPP`）と家計最終消費支出（`PA.NUS.PRVT.PP`）。1990 年から |
 | `ppp.countries` | 国・地域の一覧。地域・所得区分・集計かどうか |
 | `ppp.indicators` | 指標の定義 |
@@ -12,9 +14,27 @@
 
 - 出典: World Bank, World Development Indicators（https://data.worldbank.org/）
 - ライセンス: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。利用するときは世界銀行を出典として示してください
-- 値は変えず、世界銀行の API が返した値をそのまま収録しています。各行の `source_url` が出典のページです
+- 世界銀行が CC BY 4.0 で配る指標だけを収録しています。ほかの機関の利用条件が付く指標（SIPRI の軍事費など）は含みません
+- 値は変えず、世界銀行が公表した値をそのまま収録しています。各行の `source_url` が出典のページです
 
 ## 使い方
+
+指標を名前で探す:
+
+```sql
+SELECT indicator_id, name, unit
+FROM worldbank.wdi.indicators
+WHERE name ILIKE '%life expectancy%';
+```
+
+日本・韓国・ドイツの 1 人あたり GDP（名目、米ドル）の推移:
+
+```sql
+SELECT country_code, year, value
+FROM worldbank.wdi.observations
+WHERE indicator_id = 'NY.GDP.PCAP.CD' AND country_code IN ('JPN', 'KOR', 'DEU')
+ORDER BY country_code, year;
+```
 
 日本の家計消費の換算係数の推移:
 
@@ -36,7 +56,7 @@ WHERE p.year = 2024 AND NOT c.is_aggregate;
 
 ## 収録範囲の注意
 
-- 値は 1 国際ドルを買える自国通貨の額です。自国の金額を国際ドルにするときは係数で割ります
+- `ppp.ppp` の値は 1 国際ドルを買える自国通貨の額です。自国の金額を国際ドルにするときは係数で割ります
 - 国ではない集計（世界、高所得国など）の行があります。`countries.is_aggregate` で除けます
 - 最新の年は推計で、後から改定されます
 - 毎月更新します
