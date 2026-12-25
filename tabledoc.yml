@@ -37,6 +37,7 @@ topics:
   - ガバナンス
   - 汚職
 language: ja
+spatial_coverage: ["001"]
 
 licenses:
   - id: cc-by-4.0
