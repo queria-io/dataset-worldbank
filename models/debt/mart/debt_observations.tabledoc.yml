@@ -27,6 +27,7 @@ columns:
     title: 国コード
     description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（LMY、SSA など）。ppp.countries の country_code と同じ
     dimension: categorical
+    entity: country
   - name: year
     title: 年
     description: 最新の実績より後の年は予定の額
