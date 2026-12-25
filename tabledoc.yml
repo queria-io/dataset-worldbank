@@ -1,8 +1,13 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: worldbank
-title: 世界銀行 世界開発指標
-description: |-
-  世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。人口、GDP、物価、貿易、労働、貧困、保健、教育、環境など約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、使いやすいよう 2 つの係数を横に並べた表も用意しています。原油・金属・穀物などの月ごとの商品価格（Pink Sheet）と、低所得国・中所得国の対外債務（International Debt Statistics）、ジェンダー・保健・公的部門・ガバナンスの統計集もあります。
+title:
+  ja: 世界銀行 世界開発指標
+  en: World Bank World Development Indicators
+description:
+  ja: |-
+    世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。人口、GDP、物価、貿易、労働、貧困、保健、教育、環境など約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、使いやすいよう 2 つの係数を横に並べた表も用意しています。原油・金属・穀物などの月ごとの商品価格（Pink Sheet）と、低所得国・中所得国の対外債務（International Debt Statistics）、ジェンダー・保健・公的部門・ガバナンスの統計集もあります。
+  en: |-
+    A dataset that arranges the World Bank's World Development Indicators in country-by-year tables. It contains about 1,500 indicators from 1960 onward, including population, GDP, prices, trade, labor, poverty, health, education and environment. For the purchasing power parity (PPP) conversion factors, it also provides a table that places the two factors side by side for ease of use. It also includes monthly commodity prices such as crude oil, metals and grains (Pink Sheet), external debt of low- and middle-income countries (International Debt Statistics), and statistical collections on gender, health, the public sector and governance.
 topics:
   - 世界銀行
   - 購買力平価
@@ -70,12 +75,22 @@ contributors:
 update_frequency: monthly
 schemas:
   - name: wdi
-    title: 世界開発指標
+    title:
+      ja: 世界開発指標
+      en: World Development Indicators
   - name: ppp
-    title: 購買力平価
+    title:
+      ja: 購買力平価
+      en: Purchasing power parity
   - name: commodity
-    title: 商品価格
+    title:
+      ja: 商品価格
+      en: Commodity prices
   - name: debt
-    title: 対外債務
+    title:
+      ja: 対外債務
+      en: External debt
   - name: thematic
-    title: 分野別の統計集
+    title:
+      ja: 分野別の統計集
+      en: Thematic statistical collections

@@ -1,42 +1,84 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 分野別の統計集の値
-description: |-
-  世界銀行が分野ごとに配る 4 つの統計集の値です。1 行が 1 つの統計集の、1 国（または集計）の 1 指標の 1 年です。世界開発指標（wdi.observations）にある指標は含みません。指標の名前と説明は collection と indicator_id で thematic.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+title:
+  ja: 分野別の統計集の値
+  en: Values of thematic statistical collections
+description:
+  ja: |-
+    世界銀行が分野ごとに配る 4 つの統計集の値です。1 行が 1 つの統計集の、1 国（または集計）の 1 指標の 1 年です。世界開発指標（wdi.observations）にある指標は含みません。指標の名前と説明は collection と indicator_id で thematic.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
 
-  collection の値:
+    collection の値:
 
-  - gender: Gender Statistics（男女別の雇用・教育・保健、口座や貯蓄の利用、女性への暴力など）
-  - health: Health Nutrition and Population Statistics（年齢別の人口、病気、医療、栄養など）
-  - public_sector: Worldwide Bureaucracy Indicators（公的部門で働く人の数・賃金・男女比など）
-  - governance: Worldwide Governance Indicators（汚職の抑制、法の支配、政治の安定など 6 分野の評価）
+    - gender: Gender Statistics（男女別の雇用・教育・保健、口座や貯蓄の利用、女性への暴力など）
+    - health: Health Nutrition and Population Statistics（年齢別の人口、病気、医療、栄養など）
+    - public_sector: Worldwide Bureaucracy Indicators（公的部門で働く人の数・賃金・男女比など）
+    - governance: Worldwide Governance Indicators（汚職の抑制、法の支配、政治の安定など 6 分野の評価）
 
-  読むときの注意:
+    読むときの注意:
 
-  - gender と health の両方に入っている指標があります。公表の時期が違うため、値が合わないことがあります。1 つの指標を読むときは collection も指定します
-  - 国ではない集計（世界、高所得国など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
-  - 値の無い国・年は行がありません。調査がもとの指標は、数年おきの値だけがあります
-  - 台湾（TWN）、フランス領ギアナ（GUF）など、public_sector と governance の一部の国・地域は ppp.countries にありません
-  - 世界銀行が CC BY 4.0 以外の条件を示す指標（Women, Business and the Law など）は含みません
+    - gender と health の両方に入っている指標があります。公表の時期が違うため、値が合わないことがあります。1 つの指標を読むときは collection も指定します
+    - 国ではない集計（世界、高所得国など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
+    - 値の無い国・年は行がありません。調査がもとの指標は、数年おきの値だけがあります
+    - 台湾（TWN）、フランス領ギアナ（GUF）など、public_sector と governance の一部の国・地域は ppp.countries にありません
+    - 世界銀行が CC BY 4.0 以外の条件を示す指標（Women, Business and the Law など）は含みません
+  en: |-
+    Values of four statistical collections that the World Bank distributes by theme. Each row is one year of one indicator for one country (or aggregate) in one statistical collection. Indicators in the World Development Indicators (wdi.observations) are not included. To read indicator names and descriptions, join thematic.indicators on collection and indicator_id. To read country names, regions and income levels, join ppp.countries on country_code.
+
+    Values of collection:
+
+    - gender: Gender Statistics (employment, education and health by sex, use of accounts and savings, violence against women, and others)
+    - health: Health Nutrition and Population Statistics (population by age, diseases, health care, nutrition, and others)
+    - public_sector: Worldwide Bureaucracy Indicators (number, wages, gender ratio and others of public sector workers)
+    - governance: Worldwide Governance Indicators (assessments in six areas such as control of corruption, rule of law and political stability)
+
+    Notes on reading the data:
+
+    - Some indicators are in both gender and health. Values may not match because the publication timing differs. When reading a single indicator, also specify collection
+    - There are rows for aggregates that are not countries (such as World and High income). To compare countries only, filter to rows where is_aggregate in ppp.countries is false
+    - Countries and years without a value have no row. Indicators based on surveys have values only every few years
+    - Some countries and economies in public_sector and governance, such as Taiwan (TWN) and French Guiana (GUF), are not in ppp.countries
+    - Indicators for which the World Bank states terms other than CC BY 4.0 (such as Women, Business and the Law) are not included
 primary_key: [collection, indicator_id, country_code, year]
 sources: [thematic]
 columns:
   - name: collection
-    title: 統計集
-    description: gender・health・public_sector・governance のどれか
+    title:
+      ja: 統計集
+      en: Statistical collection
+    description:
+      ja: gender・health・public_sector・governance のどれか
+      en: One of gender, health, public_sector or governance
     dimension: categorical
   - name: indicator_id
-    title: 指標 ID
-    description: 世界銀行の指標コード。thematic.indicators の indicator_id と同じ
+    title:
+      ja: 指標 ID
+      en: Indicator ID
+    description:
+      ja: 世界銀行の指標コード。thematic.indicators の indicator_id と同じ
+      en: World Bank indicator code. Same as indicator_id in thematic.indicators
     dimension: categorical
   - name: country_code
-    title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
+      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as country_code in ppp.countries
     dimension: categorical
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: value
-    title: 値
-    description: 世界銀行が公表した値。単位は指標ごとに違い、thematic.indicators の unit と name にある
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 世界銀行が公表した値。単位は指標ごとに違い、thematic.indicators の unit と name にある
+      en: Value published by the World Bank. The unit differs by indicator and is given in unit and name in thematic.indicators
   - name: source_url
-    title: 出典 URL
-    description: 世界銀行 DataBank の、この統計集のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 世界銀行 DataBank の、この統計集のページ
+      en: World Bank DataBank page of this statistical collection
