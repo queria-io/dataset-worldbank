@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 分野別の統計集の値
+description: |-
+  世界銀行が分野ごとに配る 4 つの統計集の値です。1 行が 1 つの統計集の、1 国（または集計）の 1 指標の 1 年です。世界開発指標（wdi.observations）にある指標は含みません。指標の名前と説明は collection と indicator_id で thematic.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+
+  collection の値:
+
+  - gender: Gender Statistics（男女別の雇用・教育・保健、口座や貯蓄の利用、女性への暴力など）
+  - health: Health Nutrition and Population Statistics（年齢別の人口、病気、医療、栄養など）
+  - public_sector: Worldwide Bureaucracy Indicators（公的部門で働く人の数・賃金・男女比など）
+  - governance: Worldwide Governance Indicators（汚職の抑制、法の支配、政治の安定など 6 分野の評価）
+
+  読むときの注意:
+
+  - gender と health の両方に入っている指標があります。公表の時期が違うため、値が合わないことがあります。1 つの指標を読むときは collection も指定します
+  - 国ではない集計（世界、高所得国など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
+  - 値の無い国・年は行がありません。調査がもとの指標は、数年おきの値だけがあります
+  - 台湾（TWN）、フランス領ギアナ（GUF）など、public_sector と governance の一部の国・地域は ppp.countries にありません
+  - 世界銀行が CC BY 4.0 以外の条件を示す指標（Women, Business and the Law など）は含みません
+primary_key: [collection, indicator_id, country_code, year]
+sources: [thematic]
+columns:
+  - name: collection
+    title: 統計集
+    description: gender・health・public_sector・governance のどれか
+    dimension: categorical
+  - name: indicator_id
+    title: 指標 ID
+    description: 世界銀行の指標コード。thematic.indicators の indicator_id と同じ
+    dimension: categorical
+  - name: country_code
+    title: 国コード
+    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
+    dimension: categorical
+  - name: year
+    title: 年
+  - name: value
+    title: 値
+    description: 世界銀行が公表した値。単位は指標ごとに違い、thematic.indicators の unit と name にある
+  - name: source_url
+    title: 出典 URL
+    description: 世界銀行 DataBank の、この統計集のページ
