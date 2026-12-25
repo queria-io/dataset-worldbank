@@ -3,6 +3,7 @@
 - 購買力平価: World Bank API (v2) から国の一覧・指標の定義・値
 - World Development Indicators: 全指標の CSV をまとめた公式の zip
 - International Debt Statistics: 国別の対外債務の CSV をまとめた公式の zip
+- 分野別の統計集: ジェンダー・保健・公的部門・ガバナンスの CSV をまとめた公式の zip
 - 商品価格（Pink Sheet）: 月ごとの価格と価格指数の Excel
 """
 
@@ -24,6 +25,9 @@ WDI_ZIP = "https://databank.worldbank.org/data/download/WDI_CSV.zip"
 WDI_FILES = ["WDICSV.csv", "WDISeries.csv"]
 DEBT_ZIP = "https://databank.worldbank.org/data/download/IDS_CSV.zip"
 DEBT_FILES = ["IDS_ALLCountries_Data.csv", "IDS_SeriesMetaData.csv"]
+THEMATIC_URL = "https://databank.worldbank.org/data/download"
+# 統計集の名前と、zip・CSV の名前
+THEMATIC = {"gender": "Gender_Stats", "health": "HNP_Stats", "public_sector": "WWBI", "governance": "WGI"}
 COMMODITY_PAGE = "https://www.worldbank.org/en/research/commodity-markets"
 COMMODITY_SHEETS = {"Monthly Prices": "prices", "Monthly Indices": "indices"}
 HEADERS = {"User-Agent": "dataset-worldbank"}
@@ -74,4 +78,6 @@ def fetch(out: Path) -> None:
         write(f"values_{ind}", get(f"country/all/indicator/{ind}"), out)
     fetch_zip(WDI_ZIP, WDI_FILES, out / "wdi")
     fetch_zip(DEBT_ZIP, DEBT_FILES, out / "debt")
+    for collection, name in THEMATIC.items():
+        fetch_zip(f"{THEMATIC_URL}/{name}_CSV.zip", [f"{name}CSV.csv", f"{name}Series.csv"], out / "thematic" / collection)
     fetch_commodity(out / "commodity")

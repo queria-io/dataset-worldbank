@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 分野別の統計集の指標の定義
+description: |-
+  thematic.observations の指標の定義です。1 行が 1 つの統計集の 1 指標です。名前と説明は世界銀行が付けた英語のままです。
+primary_key: [collection, indicator_id]
+sources: [thematic]
+columns:
+  - name: collection
+    title: 統計集
+    description: gender・health・public_sector・governance のどれか
+    dimension: categorical
+  - name: indicator_id
+    title: 指標 ID
+    description: 世界銀行の指標コード
+  - name: name
+    title: 名称（英語）
+    description: 単位は末尾のかっこの中にも書かれています
+    dimension: categorical
+  - name: topic
+    title: 分野（英語）
+    description: 世界銀行が分野を記していない指標は空
+    dimension: categorical
+  - name: unit
+    title: 単位（英語）
+    description: 世界銀行が単位を記していない指標は空
+  - name: description
+    title: 説明（英語）
+    description: 世界銀行が付けた指標の定義
+  - name: limitations
+    title: 制約（英語）
+    description: 国どうしや年どうしを比べるときの注意
+  - name: aggregation_method
+    title: 集計の方法（英語）
+    description: 地域や所得区分の集計の値の求め方
+  - name: source_name
+    title: 元の出典（英語）
+    description: 世界銀行が値を得た統計や機関
+  - name: source_url
+    title: 出典 URL
+    description: 世界銀行 DataBank の、この統計集のページ
