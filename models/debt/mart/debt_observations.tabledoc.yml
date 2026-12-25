@@ -1,0 +1,38 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 国別の対外債務
+description: |-
+  世界銀行の International Debt Statistics（国際債務統計）の値です。1 行が 1 国（または集計）の 1 指標の 1 年です。低所得国と中所得国が、国外に対して負う債務の残高・借り入れ・返済・利払いを持ちます。指標の名前と説明は indicator_id で debt.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+
+  よく使う指標の indicator_id:
+
+  - 残高: DT.DOD.DECT.CD（対外債務の合計、米ドル）、DT.DOD.DECT.GN.ZS（合計の対 GNI 比）、DT.DOD.DPPG.CD（公的債務と公的保証のある債務）、DT.DOD.DPNG.CD（公的保証のない民間の債務）、DT.DOD.DSTC.CD（短期の債務）
+  - 貸し手: DT.DOD.MLAT.CD（国際機関）、DT.DOD.BLAT.CD（外国政府）、DT.DOD.PBND.CD（債券）、DT.DOD.DIMF.CD（IMF）
+  - 返済: DT.TDS.DECT.CD（元利の返済額）、DT.TDS.DECT.EX.ZS（元利の返済額の対輸出比）、DT.INT.DECT.CD（利払い額）
+
+  読むときの注意:
+
+  - 世界銀行に債務を報告している国が対象で、日本や米国などは含みません
+  - 最新の実績より後の年（2026 年 11 月公表の版では 2026 年以降）の値は、これから予定されている返済などの額です。実績だけを見るときは year <= 2025 に絞ります
+  - 国ではない集計（低中所得国の合計など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
+  - 同じ指標が wdi.observations にもあるときは、公表の時期が違うため、値が合わないことがあります
+  - IMF や OECD の値が元の指標（輸出額、外貨準備など）は含みません
+primary_key: [indicator_id, country_code, year]
+sources: [debt]
+columns:
+  - name: indicator_id
+    title: 指標 ID
+    description: 世界銀行の指標コード。debt.indicators の indicator_id と同じ
+    dimension: categorical
+  - name: country_code
+    title: 国コード
+    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（LMY、SSA など）。ppp.countries の country_code と同じ
+    dimension: categorical
+  - name: year
+    title: 年
+    description: 最新の実績より後の年は予定の額
+  - name: value
+    title: 値
+    description: 世界銀行が公表した値。単位は指標ごとに違い、debt.indicators の name にある
+  - name: source_url
+    title: 出典 URL
+    description: 世界銀行の International Debt Statistics のページ
