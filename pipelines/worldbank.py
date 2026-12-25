@@ -2,6 +2,7 @@
 
 - 購買力平価: World Bank API (v2) から国の一覧・指標の定義・値
 - World Development Indicators: 全指標の CSV をまとめた公式の zip
+- International Debt Statistics: 国別の対外債務の CSV をまとめた公式の zip
 - 商品価格（Pink Sheet）: 月ごとの価格と価格指数の Excel
 """
 
@@ -21,6 +22,8 @@ API = "https://api.worldbank.org/v2"
 INDICATORS = ["PA.NUS.PPP", "PA.NUS.PRVT.PP"]
 WDI_ZIP = "https://databank.worldbank.org/data/download/WDI_CSV.zip"
 WDI_FILES = ["WDICSV.csv", "WDISeries.csv"]
+DEBT_ZIP = "https://databank.worldbank.org/data/download/IDS_CSV.zip"
+DEBT_FILES = ["IDS_ALLCountries_Data.csv", "IDS_SeriesMetaData.csv"]
 COMMODITY_PAGE = "https://www.worldbank.org/en/research/commodity-markets"
 COMMODITY_SHEETS = {"Monthly Prices": "prices", "Monthly Indices": "indices"}
 HEADERS = {"User-Agent": "dataset-worldbank"}
@@ -37,13 +40,13 @@ def write(name: str, rows: list, out: Path) -> None:
     (out / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False))
 
 
-def fetch_wdi(out: Path) -> None:
+def fetch_zip(url: str, files: list[str], out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    archive = out / "WDI_CSV.zip"
+    archive = out / url.rsplit("/", 1)[1]
     # Python の既定の User-Agent は 403 で断られる
-    download(WDI_ZIP, archive, user_agent="dataset-worldbank")
+    download(url, archive, user_agent="dataset-worldbank")
     with zipfile.ZipFile(archive) as z:
-        for name in WDI_FILES:
+        for name in files:
             z.extract(name, out)
 
 
@@ -69,5 +72,6 @@ def fetch(out: Path) -> None:
     for ind in INDICATORS:
         write(f"indicator_{ind}", get(f"indicator/{ind}"), out)
         write(f"values_{ind}", get(f"country/all/indicator/{ind}"), out)
-    fetch_wdi(out / "wdi")
+    fetch_zip(WDI_ZIP, WDI_FILES, out / "wdi")
+    fetch_zip(DEBT_ZIP, DEBT_FILES, out / "debt")
     fetch_commodity(out / "commodity")

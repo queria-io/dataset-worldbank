@@ -1,6 +1,6 @@
 # 世界銀行 世界開発指標
 
-世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、2 つの係数を横に並べた表もあります。原油・金属・穀物などの月ごとの商品価格も収録しています。
+世界銀行の World Development Indicators（世界開発指標）を、国×年の表にしたデータセットです。約 1,500 の指標を 1960 年から収録しています。購買力平価（PPP）の換算係数は、2 つの係数を横に並べた表もあります。原油・金属・穀物などの月ごとの商品価格と、国別の対外債務も収録しています。
 
 | テーブル | 内容 |
 | --- | --- |
@@ -8,13 +8,15 @@
 | `wdi.indicators` | 指標の定義。分野・単位・説明・出典 |
 | `commodity.observations` | 商品×月の価格と価格指数。1960 年 1 月から |
 | `commodity.series` | 商品価格の系列の名前・種類・単位 |
+| `debt.observations` | 低所得国・中所得国の対外債務。国×指標×年。1970 年から |
+| `debt.indicators` | 対外債務の指標の定義 |
 | `ppp.ppp` | 国×年の換算係数。GDP 全体（`PA.NUS.PPP`）と家計最終消費支出（`PA.NUS.PRVT.PP`）。1990 年から |
 | `ppp.countries` | 国・地域の一覧。地域・所得区分・集計かどうか |
 | `ppp.indicators` | 指標の定義 |
 
 ## 出典と利用条件
 
-- 出典: World Bank, World Development Indicators（https://data.worldbank.org/）、Commodity Price Data (The Pink Sheet)（https://www.worldbank.org/en/research/commodity-markets）
+- 出典: World Bank, World Development Indicators（https://data.worldbank.org/）、Commodity Price Data (The Pink Sheet)（https://www.worldbank.org/en/research/commodity-markets）、International Debt Statistics（https://datacatalog.worldbank.org/search/dataset/0038015）
 - ライセンス: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。利用するときは世界銀行を出典として示してください
 - 世界銀行が CC BY 4.0 で配る指標だけを収録しています。ほかの機関の利用条件が付く指標（SIPRI の軍事費など）は含みません
 - 値は変えず、世界銀行が公表した値をそのまま収録しています。各行の `source_url` が出典のページです
@@ -47,6 +49,17 @@ WHERE series_id IN ('crude_oil_brent', 'gold')
 ORDER BY series_id, month;
 ```
 
+対外債務の対 GNI 比が高い国（2024 年）:
+
+```sql
+SELECT c.name, o.value
+FROM worldbank.debt.observations o
+JOIN worldbank.ppp.countries c USING (country_code)
+WHERE o.indicator_id = 'DT.DOD.DECT.GN.ZS' AND o.year = 2024 AND NOT c.is_aggregate
+ORDER BY o.value DESC
+LIMIT 10;
+```
+
 日本の家計消費の換算係数の推移:
 
 ```sql
@@ -69,5 +82,6 @@ WHERE p.year = 2024 AND NOT c.is_aggregate;
 
 - `ppp.ppp` の値は 1 国際ドルを買える自国通貨の額です。自国の金額を国際ドルにするときは係数で割ります
 - 国ではない集計（世界、高所得国など）の行があります。`countries.is_aggregate` で除けます
+- `debt.observations` の、最新の実績より後の年（2026 年 11 月公表の版では 2026 年以降）の値は、これから予定されている返済などの額です
 - 最新の年は推計で、後から改定されます
 - 毎月更新します

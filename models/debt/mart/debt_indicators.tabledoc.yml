@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 対外債務の指標の定義
+description: |-
+  debt.observations の指標の定義です。1 行が 1 指標です。名前と説明は世界銀行が付けた英語のままです。
+
+  name の中の略号:
+
+  - PPG は公的債務と公的保証のある債務、PNG は公的保証のない民間の債務、GG は一般政府、PS は公的部門
+  - DOD は年末の残高、DIS は借り入れの実行額、AMT は元本の返済額、INT は利払い額、TDS は元利の返済額の合計、NFL は純流入額、UND は未実行の額
+primary_key: [indicator_id]
+sources: [debt]
+columns:
+  - name: indicator_id
+    title: 指標 ID
+    description: 世界銀行の指標コード
+  - name: name
+    title: 名称（英語）
+    description: 単位は末尾のかっこの中に書かれています
+    dimension: categorical
+  - name: topic
+    title: 分野（英語）
+    dimension: categorical
+  - name: subtopic
+    title: 分野の細目（英語）
+    description: 残高（Debt outstanding）、返済（Debt service）、利払い（Interest）など
+    dimension: categorical
+  - name: description
+    title: 説明（英語）
+    description: 世界銀行が付けた指標の定義
+  - name: source_name
+    title: 元の出典（英語）
+    description: 世界銀行が値を得た統計や機関
+  - name: source_url
+    title: 出典 URL
+    description: 世界銀行の International Debt Statistics のページ

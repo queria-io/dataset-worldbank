@@ -34,3 +34,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    debt:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
