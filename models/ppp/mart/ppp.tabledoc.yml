@@ -11,8 +11,9 @@ sources: [wdi]
 columns:
   - name: country_code
     title: 国コード
-    description: countries の country_code と同じ
+    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、countries の is_aggregate が false の行に絞ると除ける
     dimension: categorical
+    entity: country
   - name: year
     title: 年
     description: 暦年

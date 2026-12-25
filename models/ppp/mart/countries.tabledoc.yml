@@ -7,9 +7,12 @@ sources: [api]
 columns:
   - name: country_code
     title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）
+    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、is_aggregate が false の行に絞ると除ける。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
+    entity: country
   - name: iso2_code
     title: 国コード（2 文字）
+    description: ISO 3166-1 alpha-2 の 2 文字コード。集計は世界銀行独自のコード。ISO のコードが無いチャネル諸島は JG、コソボは XK
+    entity: country
   - name: name
     title: 名称（英語）
   - name: region
