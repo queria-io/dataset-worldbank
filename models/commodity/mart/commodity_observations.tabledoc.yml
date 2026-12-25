@@ -1,33 +1,67 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 商品価格の月ごとの値
-description: |-
-  世界銀行の商品価格（Pink Sheet）の値です。1 行が 1 系列の 1 か月です。1960 年 1 月から収録しています。名前と単位は series_id で commodity.series と結合して読みます。
+title:
+  ja: 商品価格の月ごとの値
+  en: Monthly commodity prices
+description:
+  ja: |-
+    世界銀行の商品価格（Pink Sheet）の値です。1 行が 1 系列の 1 か月です。1960 年 1 月から収録しています。名前と単位は series_id で commodity.series と結合して読みます。
 
-  よく使う系列の series_id:
+    よく使う系列の series_id:
 
-  - エネルギー: crude_oil_brent、crude_oil_wti、crude_oil_dubai、natural_gas_us、natural_gas_europe、liquefied_natural_gas_japan、coal_australian
-  - 金属: gold、silver、platinum、copper、aluminum、iron_ore_cfr_spot
-  - 農産物: wheat_us_hrw、maize、soybeans、rice_thai_5、coffee_arabica、sugar_world
-  - 価格指数: index_total_index、index_energy、index_food
+    - エネルギー: crude_oil_brent、crude_oil_wti、crude_oil_dubai、natural_gas_us、natural_gas_europe、liquefied_natural_gas_japan、coal_australian
+    - 金属: gold、silver、platinum、copper、aluminum、iron_ore_cfr_spot
+    - 農産物: wheat_us_hrw、maize、soybeans、rice_thai_5、coffee_arabica、sugar_world
+    - 価格指数: index_total_index、index_energy、index_food
 
-  読むときの注意:
+    読むときの注意:
 
-  - 名目の月平均で、物価の変化は調整していません
-  - 同じ系列でも、途中で対象の銘柄や産地が替わったものがあります。替わった時期は世界銀行の Excel の Description シートにあります
-  - 値の無い月は行がありません。直近の値は後から改定されます
+    - 名目の月平均で、物価の変化は調整していません
+    - 同じ系列でも、途中で対象の銘柄や産地が替わったものがあります。替わった時期は世界銀行の Excel の Description シートにあります
+    - 値の無い月は行がありません。直近の値は後から改定されます
+  en: |-
+    Values from the World Bank's commodity price data (Pink Sheet). Each row is one month of one series. It covers January 1960 onward. To read names and units, join commodity.series on series_id.
+
+    series_id of frequently used series:
+
+    - Energy: crude_oil_brent, crude_oil_wti, crude_oil_dubai, natural_gas_us, natural_gas_europe, liquefied_natural_gas_japan, coal_australian
+    - Metals: gold, silver, platinum, copper, aluminum, iron_ore_cfr_spot
+    - Agricultural products: wheat_us_hrw, maize, soybeans, rice_thai_5, coffee_arabica, sugar_world
+    - Price indices: index_total_index, index_energy, index_food
+
+    Notes on reading the data:
+
+    - Values are nominal monthly averages and are not adjusted for price changes
+    - Some series changed the grade or origin covered partway through. The timing of each change is in the Description sheet of the World Bank's Excel file
+    - Months without a value have no row. Recent values are revised later
 primary_key: [series_id, month]
 sources: [commodity]
 columns:
   - name: series_id
-    title: 系列 ID
-    description: commodity.series の series_id と同じ
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: commodity.series の series_id と同じ
+      en: Same as series_id in commodity.series
     dimension: categorical
   - name: month
-    title: 月
-    description: その月の 1 日の日付
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: その月の 1 日の日付
+      en: Date of the first day of the month
   - name: value
-    title: 値
-    description: 単位は系列ごとに違い、commodity.series の unit にある
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 単位は系列ごとに違い、commodity.series の unit にある
+      en: The unit differs by series and is given in unit in commodity.series
   - name: source_url
-    title: 出典 URL
-    description: 世界銀行の商品価格のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 世界銀行の商品価格のページ
+      en: World Bank commodity prices page

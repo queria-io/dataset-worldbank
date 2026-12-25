@@ -1,28 +1,57 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 購買力平価の換算係数
-description: |-
-  国×年の購買力平価（PPP）の換算係数です。1 行が 1 国（または集計）の 1 年です。値は 1 国際ドルを買える自国通貨の額で、自国の金額を国際ドルにするときは係数で割ります。国名や地域は country_code で countries と結合して読みます。
+title:
+  ja: 購買力平価の換算係数
+  en: Purchasing power parity conversion factors
+description:
+  ja: |-
+    国×年の購買力平価（PPP）の換算係数です。1 行が 1 国（または集計）の 1 年です。値は 1 国際ドルを買える自国通貨の額で、自国の金額を国際ドルにするときは係数で割ります。国名や地域は country_code で countries と結合して読みます。
 
-  - 2 つの係数は対象が違います。ppp_gdp は GDP 全体の価格水準、ppp_private_consumption は家計の消費の価格水準です。家計が買うものの国際比較には ppp_private_consumption を使います
-  - 年は 1990 年から。どちらかの値が無い年は、その列が空です
-  - 値は世界銀行が公表した値をそのまま収録しています。過去の年も、国際比較プログラムの改定で後から変わることがあります
+    - 2 つの係数は対象が違います。ppp_gdp は GDP 全体の価格水準、ppp_private_consumption は家計の消費の価格水準です。家計が買うものの国際比較には ppp_private_consumption を使います
+    - 年は 1990 年から。どちらかの値が無い年は、その列が空です
+    - 値は世界銀行が公表した値をそのまま収録しています。過去の年も、国際比較プログラムの改定で後から変わることがあります
+  en: |-
+    Purchasing power parity (PPP) conversion factors by country and year. Each row is one year of one country (or aggregate). The value is the amount of national currency that buys one international dollar. To convert an amount in national currency to international dollars, divide it by the factor. To read country names and regions, join countries on country_code.
+
+    - The two factors cover different things. ppp_gdp is the price level of GDP as a whole, and ppp_private_consumption is the price level of household consumption. For international comparisons of what households buy, use ppp_private_consumption
+    - Years start from 1990. In years where either value is missing, that column is empty
+    - Values are recorded as published by the World Bank. Values for past years can also change later because of revisions in the International Comparison Program
 primary_key: [country_code, year]
 sources: [wdi]
 columns:
   - name: country_code
-    title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、countries の is_aggregate が false の行に絞ると除ける
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、countries の is_aggregate が false の行に絞ると除ける
+      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU), which you can exclude by filtering to rows where is_aggregate in countries is false
     dimension: categorical
     entity: country
   - name: year
-    title: 年
-    description: 暦年
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 暦年
+      en: Calendar year
   - name: ppp_gdp
-    title: PPP 換算係数（GDP）
-    description: PA.NUS.PPP。1 国際ドルを買える自国通貨の額（GDP の価格水準）
+    title:
+      ja: PPP 換算係数（GDP）
+      en: PPP conversion factor (GDP)
+    description:
+      ja: PA.NUS.PPP。1 国際ドルを買える自国通貨の額（GDP の価格水準）
+      en: PA.NUS.PPP. Amount of national currency that buys one international dollar (price level of GDP)
   - name: ppp_private_consumption
-    title: PPP 換算係数（家計最終消費）
-    description: PA.NUS.PRVT.PP。1 国際ドルを買える自国通貨の額（家計と非営利団体の最終消費支出の価格水準）
+    title:
+      ja: PPP 換算係数（家計最終消費）
+      en: PPP conversion factor (private consumption)
+    description:
+      ja: PA.NUS.PRVT.PP。1 国際ドルを買える自国通貨の額（家計と非営利団体の最終消費支出の価格水準）
+      en: PA.NUS.PRVT.PP. Amount of national currency that buys one international dollar (price level of final consumption expenditure of households and nonprofit institutions)
   - name: source_url
-    title: 出典 URL
-    description: 世界銀行 Data の、この国の PPP 換算係数のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 世界銀行 Data の、この国の PPP 換算係数のページ
+      en: World Bank Data page of the PPP conversion factor for this country

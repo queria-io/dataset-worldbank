@@ -1,40 +1,79 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世界開発指標の値
-description: |-
-  世界銀行の World Development Indicators の値です。1 行が 1 国（または集計）の 1 指標の 1 年です。指標の名前・単位・説明は indicator_id で wdi.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+title:
+  ja: 世界開発指標の値
+  en: World Development Indicators values
+description:
+  ja: |-
+    世界銀行の World Development Indicators の値です。1 行が 1 国（または集計）の 1 指標の 1 年です。指標の名前・単位・説明は indicator_id で wdi.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
 
-  よく使う指標の indicator_id:
+    よく使う指標の indicator_id:
 
-  - 人口: SP.POP.TOTL（総人口）、SP.POP.65UP.TO.ZS（65 歳以上の割合）、SP.DYN.TFRT.IN（合計特殊出生率）、SP.DYN.LE00.IN（平均寿命）、SP.URB.TOTL.IN.ZS（都市人口の割合）
-  - 経済: NY.GDP.MKTP.CD（名目 GDP、米ドル）、NY.GDP.MKTP.KD.ZG（実質 GDP 成長率）、NY.GDP.PCAP.CD（1 人あたり名目 GDP、米ドル）、NY.GDP.PCAP.PP.CD（1 人あたり GDP、購買力平価）、FP.CPI.TOTL.ZG（消費者物価の上昇率）、PA.NUS.FCRF（対米ドルの為替レート）
-  - 貿易・投資: NE.EXP.GNFS.ZS（輸出の対 GDP 比）、NE.IMP.GNFS.ZS（輸入の対 GDP 比）、BX.KLT.DINV.WD.GD.ZS（対内直接投資の対 GDP 比）
-  - 労働・格差: SL.UEM.TOTL.ZS（失業率）、SL.TLF.CACT.FE.ZS（女性の労働力率）、SI.POV.GINI（ジニ係数）、SI.POV.DDAY（極度の貧困率）
-  - 保健・教育: SH.XPD.CHEX.GD.ZS（医療費の対 GDP 比）、SP.DYN.IMRT.IN（乳児死亡率）、SE.XPD.TOTL.GD.ZS（教育への公的支出の対 GDP 比）
-  - 環境・通信: EN.GHG.CO2.PC.CE.AR5（1 人あたり CO2 排出量）、EG.FEC.RNEW.ZS（再生可能エネルギーの割合）、IT.NET.USER.ZS（インターネット利用者の割合）
+    - 人口: SP.POP.TOTL（総人口）、SP.POP.65UP.TO.ZS（65 歳以上の割合）、SP.DYN.TFRT.IN（合計特殊出生率）、SP.DYN.LE00.IN（平均寿命）、SP.URB.TOTL.IN.ZS（都市人口の割合）
+    - 経済: NY.GDP.MKTP.CD（名目 GDP、米ドル）、NY.GDP.MKTP.KD.ZG（実質 GDP 成長率）、NY.GDP.PCAP.CD（1 人あたり名目 GDP、米ドル）、NY.GDP.PCAP.PP.CD（1 人あたり GDP、購買力平価）、FP.CPI.TOTL.ZG（消費者物価の上昇率）、PA.NUS.FCRF（対米ドルの為替レート）
+    - 貿易・投資: NE.EXP.GNFS.ZS（輸出の対 GDP 比）、NE.IMP.GNFS.ZS（輸入の対 GDP 比）、BX.KLT.DINV.WD.GD.ZS（対内直接投資の対 GDP 比）
+    - 労働・格差: SL.UEM.TOTL.ZS（失業率）、SL.TLF.CACT.FE.ZS（女性の労働力率）、SI.POV.GINI（ジニ係数）、SI.POV.DDAY（極度の貧困率）
+    - 保健・教育: SH.XPD.CHEX.GD.ZS（医療費の対 GDP 比）、SP.DYN.IMRT.IN（乳児死亡率）、SE.XPD.TOTL.GD.ZS（教育への公的支出の対 GDP 比）
+    - 環境・通信: EN.GHG.CO2.PC.CE.AR5（1 人あたり CO2 排出量）、EG.FEC.RNEW.ZS（再生可能エネルギーの割合）、IT.NET.USER.ZS（インターネット利用者の割合）
 
-  読むときの注意:
+    読むときの注意:
 
-  - 国ではない集計（世界、高所得国など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
-  - 値の無い国・年は行がありません。最新の年は指標と国によって違います
-  - 過去の年の値も、世界銀行の改定で後から変わることがあります
-  - ほかの機関の利用条件が付く指標（SIPRI の軍事費など）は含みません
+    - 国ではない集計（世界、高所得国など）の行があります。国だけを比べるときは ppp.countries の is_aggregate が false の行に絞ります
+    - 値の無い国・年は行がありません。最新の年は指標と国によって違います
+    - 過去の年の値も、世界銀行の改定で後から変わることがあります
+    - ほかの機関の利用条件が付く指標（SIPRI の軍事費など）は含みません
+  en: |-
+    Values from the World Bank's World Development Indicators. Each row is one year of one indicator for one country (or aggregate). To read indicator names, units and descriptions, join wdi.indicators on indicator_id. To read country names, regions and income levels, join ppp.countries on country_code.
+
+    indicator_id of frequently used indicators:
+
+    - Population: SP.POP.TOTL (total population), SP.POP.65UP.TO.ZS (share of population ages 65 and above), SP.DYN.TFRT.IN (total fertility rate), SP.DYN.LE00.IN (life expectancy at birth), SP.URB.TOTL.IN.ZS (share of urban population)
+    - Economy: NY.GDP.MKTP.CD (nominal GDP, US dollars), NY.GDP.MKTP.KD.ZG (real GDP growth), NY.GDP.PCAP.CD (nominal GDP per capita, US dollars), NY.GDP.PCAP.PP.CD (GDP per capita, PPP), FP.CPI.TOTL.ZG (consumer price inflation), PA.NUS.FCRF (exchange rate against the US dollar)
+    - Trade and investment: NE.EXP.GNFS.ZS (exports as a ratio to GDP), NE.IMP.GNFS.ZS (imports as a ratio to GDP), BX.KLT.DINV.WD.GD.ZS (foreign direct investment inflows as a ratio to GDP)
+    - Labor and inequality: SL.UEM.TOTL.ZS (unemployment rate), SL.TLF.CACT.FE.ZS (female labor force participation rate), SI.POV.GINI (Gini index), SI.POV.DDAY (extreme poverty rate)
+    - Health and education: SH.XPD.CHEX.GD.ZS (health expenditure as a ratio to GDP), SP.DYN.IMRT.IN (infant mortality rate), SE.XPD.TOTL.GD.ZS (government expenditure on education as a ratio to GDP)
+    - Environment and communications: EN.GHG.CO2.PC.CE.AR5 (CO2 emissions per capita), EG.FEC.RNEW.ZS (share of renewable energy), IT.NET.USER.ZS (share of individuals using the Internet)
+
+    Notes on reading the data:
+
+    - There are rows for aggregates that are not countries (such as World and High income). To compare countries only, filter to rows where is_aggregate in ppp.countries is false
+    - Countries and years without a value have no row. The latest year differs by indicator and country
+    - Values for past years can also change later because of World Bank revisions
+    - Indicators subject to other organizations' terms of use (such as SIPRI military expenditure) are not included
 primary_key: [indicator_id, country_code, year]
 sources: [wdi]
 columns:
   - name: indicator_id
-    title: 指標 ID
-    description: 世界銀行の指標コード。wdi.indicators の indicator_id と同じ
+    title:
+      ja: 指標 ID
+      en: Indicator ID
+    description:
+      ja: 世界銀行の指標コード。wdi.indicators の indicator_id と同じ
+      en: World Bank indicator code. Same as indicator_id in wdi.indicators
     dimension: categorical
   - name: country_code
-    title: 国コード
-    description: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
+      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as country_code in ppp.countries
     dimension: categorical
     entity: country
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: value
-    title: 値
-    description: 世界銀行が公表した値。単位は指標ごとに違い、wdi.indicators の unit と name にある
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 世界銀行が公表した値。単位は指標ごとに違い、wdi.indicators の unit と name にある
+      en: Value published by the World Bank. The unit differs by indicator and is given in unit and name in wdi.indicators
   - name: source_url
-    title: 出典 URL
-    description: 世界銀行 Data の、この指標のこの国のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 世界銀行 Data の、この指標のこの国のページ
+      en: World Bank Data page of this indicator for this country

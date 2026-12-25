@@ -1,39 +1,82 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世界開発指標の定義
-description: |-
-  wdi.observations に収録している指標の定義です。1 行が 1 指標です。名前と説明は世界銀行が付けた英語のままです。
+title:
+  ja: 世界開発指標の定義
+  en: World Development Indicators definitions
+description:
+  ja: |-
+    wdi.observations に収録している指標の定義です。1 行が 1 指標です。名前と説明は世界銀行が付けた英語のままです。
+  en: |-
+    Definitions of the indicators contained in wdi.observations. Each row is one indicator. Names and descriptions are in English as given by the World Bank.
 primary_key: [indicator_id]
 sources: [wdi]
 columns:
   - name: indicator_id
-    title: 指標 ID
-    description: 世界銀行の指標コード
+    title:
+      ja: 指標 ID
+      en: Indicator ID
+    description:
+      ja: 世界銀行の指標コード
+      en: World Bank indicator code
   - name: name
-    title: 名称（英語）
-    description: 単位は末尾のかっこの中にも書かれています
+    title:
+      ja: 名称（英語）
+      en: Name (English)
+    description:
+      ja: 単位は末尾のかっこの中にも書かれています
+      en: The unit is also written in parentheses at the end
     dimension: categorical
   - name: topic
-    title: 分野（英語）
-    description: 世界銀行の分野の大きい区分（Health、Environment など）
+    title:
+      ja: 分野（英語）
+      en: Topic (English)
+    description:
+      ja: 世界銀行の分野の大きい区分（Health、Environment など）
+      en: World Bank top-level topic category (such as Health and Environment)
     dimension: categorical
   - name: subtopic
-    title: 分野の細目（英語）
+    title:
+      ja: 分野の細目（英語）
+      en: Subtopic (English)
     dimension: categorical
   - name: unit
-    title: 単位（英語）
-    description: 世界銀行が単位を記していない指標は空
+    title:
+      ja: 単位（英語）
+      en: Unit (English)
+    description:
+      ja: 世界銀行が単位を記していない指標は空
+      en: Empty for indicators for which the World Bank does not state a unit
   - name: description
-    title: 説明（英語）
-    description: 世界銀行が付けた指標の定義
+    title:
+      ja: 説明（英語）
+      en: Description (English)
+    description:
+      ja: 世界銀行が付けた指標の定義
+      en: Indicator definition given by the World Bank
   - name: limitations
-    title: 制約（英語）
-    description: 国どうしや年どうしを比べるときの注意
+    title:
+      ja: 制約（英語）
+      en: Limitations (English)
+    description:
+      ja: 国どうしや年どうしを比べるときの注意
+      en: Cautions when comparing across countries or years
   - name: aggregation_method
-    title: 集計の方法（英語）
-    description: 地域や所得区分の集計の値の求め方
+    title:
+      ja: 集計の方法（英語）
+      en: Aggregation method (English)
+    description:
+      ja: 地域や所得区分の集計の値の求め方
+      en: How the values of regional and income group aggregates are calculated
   - name: source_name
-    title: 元の出典（英語）
-    description: 世界銀行が値を得た統計や機関
+    title:
+      ja: 元の出典（英語）
+      en: Original source (English)
+    description:
+      ja: 世界銀行が値を得た統計や機関
+      en: Statistics or organization from which the World Bank obtained the values
   - name: source_url
-    title: 出典 URL
-    description: 世界銀行 Data の、この指標のページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 世界銀行 Data の、この指標のページ
+      en: World Bank Data page of this indicator
