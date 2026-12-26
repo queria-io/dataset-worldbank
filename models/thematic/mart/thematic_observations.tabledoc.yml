@@ -64,6 +64,7 @@ columns:
       ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
       en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as country_code in ppp.countries
     dimension: categorical
+    entity: country
   - name: year
     title:
       ja: 年
