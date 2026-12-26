@@ -1,5 +1,5 @@
 select
-    countryiso3code as country_code,
+    countryiso3code as area_code,
     cast(date as integer) as year,
     indicator.id as indicator_id,
     cast(value as double) as value

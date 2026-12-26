@@ -1,1 +1,1 @@
-select * from {{ ref('stg_countries') }} order by country_code
+select * from {{ ref('stg_countries') }} order by area_code

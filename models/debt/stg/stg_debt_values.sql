@@ -1,7 +1,7 @@
 {# 年の列を行にする。値の無い国×指標×年は行にしない。コードは後ろを空白で埋めて配られている #}
 
 select
-    trim("Country Code") as country_code,
+    trim("Country Code") as area_code,
     trim("Series Code") as indicator_id,
     cast(year as integer) as year,
     cast(value as double) as value

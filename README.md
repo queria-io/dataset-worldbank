@@ -36,10 +36,10 @@ WHERE name ILIKE '%life expectancy%';
 日本・韓国・ドイツの 1 人あたり GDP（名目、米ドル）の推移:
 
 ```sql
-SELECT country_code, year, value
+SELECT area_code, year, value
 FROM worldbank.wdi.observations
-WHERE indicator_id = 'NY.GDP.PCAP.CD' AND country_code IN ('JPN', 'KOR', 'DEU')
-ORDER BY country_code, year;
+WHERE indicator_id = 'NY.GDP.PCAP.CD' AND area_code IN ('JPN', 'KOR', 'DEU')
+ORDER BY area_code, year;
 ```
 
 ブレント原油と金の価格の推移:
@@ -56,7 +56,7 @@ ORDER BY series_id, month;
 ```sql
 SELECT c.name, o.value
 FROM worldbank.debt.observations o
-JOIN worldbank.ppp.countries c USING (country_code)
+JOIN worldbank.ppp.countries c USING (area_code)
 WHERE o.indicator_id = 'DT.DOD.DECT.GN.ZS' AND o.year = 2024 AND NOT c.is_aggregate
 ORDER BY o.value DESC
 LIMIT 10;
@@ -67,7 +67,7 @@ LIMIT 10;
 ```sql
 SELECT c.name, max(o.year) AS year, max_by(o.value, o.year) AS value
 FROM worldbank.thematic.observations o
-JOIN worldbank.ppp.countries c USING (country_code)
+JOIN worldbank.ppp.countries c USING (area_code)
 WHERE o.collection = 'public_sector' AND o.indicator_id = 'BI.PWK.PUBS.FE.ZS'
 GROUP BY c.name
 ORDER BY value DESC
@@ -79,7 +79,7 @@ LIMIT 10;
 ```sql
 SELECT year, ppp_private_consumption
 FROM worldbank.ppp.ppp
-WHERE country_code = 'JPN'
+WHERE area_code = 'JPN'
 ORDER BY year;
 ```
 
@@ -88,7 +88,7 @@ ORDER BY year;
 ```sql
 SELECT c.name, p.ppp_private_consumption
 FROM worldbank.ppp.ppp p
-JOIN worldbank.ppp.countries c USING (country_code)
+JOIN worldbank.ppp.countries c USING (area_code)
 WHERE p.year = 2024 AND NOT c.is_aggregate;
 ```
 

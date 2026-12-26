@@ -1,4 +1,6 @@
 select
+    id as area_code,
+    case when region.value <> 'Aggregates' then id end as iso3_code,
     id as country_code,
     iso2Code as iso2_code,
     name,

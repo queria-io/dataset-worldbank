@@ -7,16 +7,31 @@ description:
     世界銀行の国・地域の一覧です。1 行が 1 国・地域です。国ではなく地域や所得区分の集計（世界、高所得国など）も含み、is_aggregate が true の行がそれです。
   en: |-
     The World Bank's list of countries and economies. Each row is one country or economy. It also includes aggregates by region and income level that are not countries (such as World and High income), which are the rows where is_aggregate is true.
-primary_key: [country_code]
+primary_key: [area_code]
 sources: [api]
 columns:
-  - name: country_code
+  - name: area_code
     title:
-      ja: 国コード
-      en: Country code
+      ja: 国・地域コード
+      en: Country or area code
     description:
       ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、is_aggregate が false の行に絞ると除ける。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
       en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU), which you can exclude by filtering to rows where is_aggregate is false. The Channel Islands and Kosovo, which have no ISO code, are CHI and XKX
+  - name: iso3_code
+    title:
+      ja: 国コード（3 文字）
+      en: Country code (3-letter)
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計の行は空。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
+      en: ISO 3166-1 alpha-3 three-letter code. Empty for aggregates. The Channel Islands and Kosovo, which have no ISO code, are CHI and XKX
+    entity: country
+  - name: country_code
+    title:
+      ja: 国・地域コード（前の名前）
+      en: Country or area code (earlier name)
+    description:
+      ja: area_code と同じ値の、前の名前の列。新しい SQL では area_code か iso3_code を使う
+      en: Earlier name of area_code, with the same values. Use area_code or iso3_code in new SQL
     entity: country
   - name: iso2_code
     title:

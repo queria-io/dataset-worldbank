@@ -4,7 +4,7 @@ title:
   en: World Development Indicators values
 description:
   ja: |-
-    世界銀行の World Development Indicators の値です。1 行が 1 国（または集計）の 1 指標の 1 年です。指標の名前・単位・説明は indicator_id で wdi.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+    世界銀行の World Development Indicators の値です。1 行が 1 国（または集計）の 1 指標の 1 年です。指標の名前・単位・説明は indicator_id で wdi.indicators と、国名・地域・所得区分は area_code で ppp.countries と結合して読みます。
 
     よく使う指標の indicator_id:
 
@@ -22,7 +22,7 @@ description:
     - 過去の年の値も、世界銀行の改定で後から変わることがあります
     - ほかの機関の利用条件が付く指標（SIPRI の軍事費など）は含みません
   en: |-
-    Values from the World Bank's World Development Indicators. Each row is one year of one indicator for one country (or aggregate). To read indicator names, units and descriptions, join wdi.indicators on indicator_id. To read country names, regions and income levels, join ppp.countries on country_code.
+    Values from the World Bank's World Development Indicators. Each row is one year of one indicator for one country (or aggregate). To read indicator names, units and descriptions, join wdi.indicators on indicator_id. To read country names, regions and income levels, join ppp.countries on area_code.
 
     indicator_id of frequently used indicators:
 
@@ -39,7 +39,7 @@ description:
     - Countries and years without a value have no row. The latest year differs by indicator and country
     - Values for past years can also change later because of World Bank revisions
     - Indicators subject to other organizations' terms of use (such as SIPRI military expenditure) are not included
-primary_key: [indicator_id, country_code, year]
+primary_key: [indicator_id, area_code, year]
 sources: [wdi]
 columns:
   - name: indicator_id
@@ -50,13 +50,30 @@ columns:
       ja: 世界銀行の指標コード。wdi.indicators の indicator_id と同じ
       en: World Bank indicator code. Same as indicator_id in wdi.indicators
     dimension: categorical
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Country or area code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の area_code と同じ
+      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as area_code in ppp.countries
+    dimension: categorical
+  - name: iso3_code
+    title:
+      ja: 国コード（3 文字）
+      en: Country code (3-letter)
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計の行は空。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
+      en: ISO 3166-1 alpha-3 three-letter code. Empty for aggregates. The Channel Islands and Kosovo, which have no ISO code, are CHI and XKX
+    dimension: categorical
+    entity: country
   - name: country_code
     title:
-      ja: 国コード
-      en: Country code
+      ja: 国・地域コード（前の名前）
+      en: Country or area code (earlier name)
     description:
-      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
-      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as country_code in ppp.countries
+      ja: area_code と同じ値の、前の名前の列。新しい SQL では area_code か iso3_code を使う
+      en: Earlier name of area_code, with the same values. Use area_code or iso3_code in new SQL
     dimension: categorical
     entity: country
   - name: year
