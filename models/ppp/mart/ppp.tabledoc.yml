@@ -4,27 +4,44 @@ title:
   en: Purchasing power parity conversion factors
 description:
   ja: |-
-    国×年の購買力平価（PPP）の換算係数です。1 行が 1 国（または集計）の 1 年です。値は 1 国際ドルを買える自国通貨の額で、自国の金額を国際ドルにするときは係数で割ります。国名や地域は country_code で countries と結合して読みます。
+    国×年の購買力平価（PPP）の換算係数です。1 行が 1 国（または集計）の 1 年です。値は 1 国際ドルを買える自国通貨の額で、自国の金額を国際ドルにするときは係数で割ります。国名や地域は area_code で countries と結合して読みます。
 
     - 2 つの係数は対象が違います。ppp_gdp は GDP 全体の価格水準、ppp_private_consumption は家計の消費の価格水準です。家計が買うものの国際比較には ppp_private_consumption を使います
     - 年は 1990 年から。どちらかの値が無い年は、その列が空です
     - 値は世界銀行が公表した値をそのまま収録しています。過去の年も、国際比較プログラムの改定で後から変わることがあります
   en: |-
-    Purchasing power parity (PPP) conversion factors by country and year. Each row is one year of one country (or aggregate). The value is the amount of national currency that buys one international dollar. To convert an amount in national currency to international dollars, divide it by the factor. To read country names and regions, join countries on country_code.
+    Purchasing power parity (PPP) conversion factors by country and year. Each row is one year of one country (or aggregate). The value is the amount of national currency that buys one international dollar. To convert an amount in national currency to international dollars, divide it by the factor. To read country names and regions, join countries on area_code.
 
     - The two factors cover different things. ppp_gdp is the price level of GDP as a whole, and ppp_private_consumption is the price level of household consumption. For international comparisons of what households buy, use ppp_private_consumption
     - Years start from 1990. In years where either value is missing, that column is empty
     - Values are recorded as published by the World Bank. Values for past years can also change later because of revisions in the International Comparison Program
-primary_key: [country_code, year]
+primary_key: [area_code, year]
 sources: [wdi]
 columns:
-  - name: country_code
+  - name: area_code
     title:
-      ja: 国コード
-      en: Country code
+      ja: 国・地域コード
+      en: Country or area code
     description:
       ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）で、countries の is_aggregate が false の行に絞ると除ける
       en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU), which you can exclude by filtering to rows where is_aggregate in countries is false
+    dimension: categorical
+  - name: iso3_code
+    title:
+      ja: 国コード（3 文字）
+      en: Country code (3-letter)
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計の行は空。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
+      en: ISO 3166-1 alpha-3 three-letter code. Empty for aggregates. The Channel Islands and Kosovo, which have no ISO code, are CHI and XKX
+    dimension: categorical
+    entity: country
+  - name: country_code
+    title:
+      ja: 国・地域コード（前の名前）
+      en: Country or area code (earlier name)
+    description:
+      ja: area_code と同じ値の、前の名前の列。新しい SQL では area_code か iso3_code を使う
+      en: Earlier name of area_code, with the same values. Use area_code or iso3_code in new SQL
     dimension: categorical
     entity: country
   - name: year

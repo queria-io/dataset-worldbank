@@ -2,7 +2,7 @@
 
 select
     split_part(filename, '/', -2) as collection,
-    "Country Code" as country_code,
+    "Country Code" as area_code,
     "Indicator Code" as indicator_id,
     cast(year as integer) as year,
     cast(value as double) as value

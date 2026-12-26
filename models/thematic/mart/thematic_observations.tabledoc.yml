@@ -4,7 +4,7 @@ title:
   en: Values of thematic statistical collections
 description:
   ja: |-
-    世界銀行が分野ごとに配る 4 つの統計集の値です。1 行が 1 つの統計集の、1 国（または集計）の 1 指標の 1 年です。世界開発指標（wdi.observations）にある指標は含みません。指標の名前と説明は collection と indicator_id で thematic.indicators と、国名・地域・所得区分は country_code で ppp.countries と結合して読みます。
+    世界銀行が分野ごとに配る 4 つの統計集の値です。1 行が 1 つの統計集の、1 国（または集計）の 1 指標の 1 年です。世界開発指標（wdi.observations）にある指標は含みません。指標の名前と説明は collection と indicator_id で thematic.indicators と、国名・地域・所得区分は area_code で ppp.countries と結合して読みます。
 
     collection の値:
 
@@ -21,7 +21,7 @@ description:
     - 台湾（TWN）、フランス領ギアナ（GUF）など、public_sector と governance の一部の国・地域は ppp.countries にありません
     - 世界銀行が CC BY 4.0 以外の条件を示す指標（Women, Business and the Law など）は含みません
   en: |-
-    Values of four statistical collections that the World Bank distributes by theme. Each row is one year of one indicator for one country (or aggregate) in one statistical collection. Indicators in the World Development Indicators (wdi.observations) are not included. To read indicator names and descriptions, join thematic.indicators on collection and indicator_id. To read country names, regions and income levels, join ppp.countries on country_code.
+    Values of four statistical collections that the World Bank distributes by theme. Each row is one year of one indicator for one country (or aggregate) in one statistical collection. Indicators in the World Development Indicators (wdi.observations) are not included. To read indicator names and descriptions, join thematic.indicators on collection and indicator_id. To read country names, regions and income levels, join ppp.countries on area_code.
 
     Values of collection:
 
@@ -37,7 +37,7 @@ description:
     - Countries and years without a value have no row. Indicators based on surveys have values only every few years
     - Some countries and economies in public_sector and governance, such as Taiwan (TWN) and French Guiana (GUF), are not in ppp.countries
     - Indicators for which the World Bank states terms other than CC BY 4.0 (such as Women, Business and the Law) are not included
-primary_key: [collection, indicator_id, country_code, year]
+primary_key: [collection, indicator_id, area_code, year]
 sources: [thematic]
 columns:
   - name: collection
@@ -56,14 +56,32 @@ columns:
       ja: 世界銀行の指標コード。thematic.indicators の indicator_id と同じ
       en: World Bank indicator code. Same as indicator_id in thematic.indicators
     dimension: categorical
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Country or area code
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の area_code と同じ
+      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as area_code in ppp.countries
+    dimension: categorical
+  - name: iso3_code
+    title:
+      ja: 国コード（3 文字）
+      en: Country code (3-letter)
+    description:
+      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計の行は空。ISO のコードが無いチャネル諸島は CHI、コソボは XKX
+      en: ISO 3166-1 alpha-3 three-letter code. Empty for aggregates. The Channel Islands and Kosovo, which have no ISO code, are CHI and XKX
+    dimension: categorical
+    entity: country
   - name: country_code
     title:
-      ja: 国コード
-      en: Country code
+      ja: 国・地域コード（前の名前）
+      en: Country or area code (earlier name)
     description:
-      ja: ISO 3166-1 alpha-3 の 3 文字コード。集計は世界銀行独自のコード（WLD、EUU など）。ppp.countries の country_code と同じ
-      en: ISO 3166-1 alpha-3 three-letter code. Aggregates use World Bank codes (such as WLD and EUU). Same as country_code in ppp.countries
+      ja: area_code と同じ値の、前の名前の列。新しい SQL では area_code か iso3_code を使う
+      en: Earlier name of area_code, with the same values. Use area_code or iso3_code in new SQL
     dimension: categorical
+    entity: country
   - name: year
     title:
       ja: 年
