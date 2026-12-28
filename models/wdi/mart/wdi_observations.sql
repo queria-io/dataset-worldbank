@@ -4,7 +4,6 @@ select
     v.indicator_id,
     v.area_code,
     c.iso3_code,
-    v.area_code as country_code,
     v.year,
     v.value,
     i.source_url || '?locations=' || c.iso2_code as source_url

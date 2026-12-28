@@ -3,7 +3,6 @@
 select
     v.area_code,
     c.iso3_code,
-    v.area_code as country_code,
     v.year,
     max(value) filter (where indicator_id = 'PA.NUS.PPP') as ppp_gdp,
     max(value) filter (where indicator_id = 'PA.NUS.PRVT.PP') as ppp_private_consumption,
