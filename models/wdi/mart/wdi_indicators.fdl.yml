@@ -1,23 +1,16 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: wdi.indicators
 title:
-  ja: 分野別の統計集の指標の定義
-  en: Indicator definitions of thematic statistical collections
+  ja: 世界開発指標の定義
+  en: World Development Indicators definitions
 description:
   ja: |-
-    thematic.observations の指標の定義です。1 行が 1 つの統計集の 1 指標です。名前と説明は世界銀行が付けた英語のままです。
+    wdi.observations に収録している指標の定義です。1 行が 1 指標です。名前と説明は世界銀行が付けた英語のままです。
   en: |-
-    Definitions of the indicators in thematic.observations. Each row is one indicator of one statistical collection. Names and descriptions are in English as given by the World Bank.
-primary_key: [collection, indicator_id]
-sources: [thematic]
+    Definitions of the indicators contained in wdi.observations. Each row is one indicator. Names and descriptions are in English as given by the World Bank.
+primary_key: [indicator_id]
+sources: [wdi]
 columns:
-  - name: collection
-    title:
-      ja: 統計集
-      en: Statistical collection
-    description:
-      ja: gender・health・public_sector・governance のどれか
-      en: One of gender, health, public_sector or governance
-    dimension: categorical
   - name: indicator_id
     title:
       ja: 指標 ID
@@ -38,8 +31,13 @@ columns:
       ja: 分野（英語）
       en: Topic (English)
     description:
-      ja: 世界銀行が分野を記していない指標は空
-      en: Empty for indicators for which the World Bank does not state a topic
+      ja: 世界銀行の分野の大きい区分（Health、Environment など）
+      en: World Bank top-level topic category (such as Health and Environment)
+    dimension: categorical
+  - name: subtopic
+    title:
+      ja: 分野の細目（英語）
+      en: Subtopic (English)
     dimension: categorical
   - name: unit
     title:
@@ -81,5 +79,5 @@ columns:
       ja: 出典 URL
       en: Source URL
     description:
-      ja: 世界銀行 DataBank の、この統計集のページ
-      en: World Bank DataBank page of this statistical collection
+      ja: 世界銀行 Data の、この指標のページ
+      en: World Bank Data page of this indicator
